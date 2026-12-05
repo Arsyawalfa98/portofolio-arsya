@@ -37,7 +37,8 @@ function init() {
     let html = '';
     for (let r = 0; r < reps; r++) list.forEach((it, i) => {
       const dup = r > 0 ? ' aria-hidden="true" tabindex="-1"' : '';
-      const bg = it.img ? ` style="--img:url('${it.img}')"` : ` style="--tc:${it.hue}"`;
+      // absolute URL: url() inside --img resolves against tunnel.css (assets/css/), not the page
+      const bg = it.img ? ` style="--img:url('${new URL(it.img, document.baseURI).href}')"` : ` style="--tc:${it.hue}"`;
       html += `<li class="tun-item tun--${it.kind}${built ? '' : ' tun-wait'}" data-i="${r * list.length + i}">
         <${it.tag} class="tun-panel" ${it.attrs}${dup}${bg} draggable="false">
           <span class="tun-kind">${esc(t('work.' + it.kind))}</span>

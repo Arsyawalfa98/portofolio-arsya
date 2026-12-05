@@ -23,11 +23,13 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/tokens.css?v=13">
-<link rel="stylesheet" href="assets/css/base.css?v=13">
+<link rel="stylesheet" href="assets/css/tokens.css?v=14">
+<link rel="stylesheet" href="assets/css/base.css?v=14">
 <link rel="stylesheet" href="assets/css/components.css?v=13">
-<link rel="stylesheet" href="assets/css/sections.css?v=15">
-<link rel="stylesheet" href="assets/css/companion.css?v=13">
+<link rel="stylesheet" href="assets/css/sections.css?v=19">
+<link rel="stylesheet" href="assets/css/hero3d.css?v=1">
+<link rel="stylesheet" href="assets/css/swarm.css?v=7">
+<link rel="stylesheet" href="assets/css/tunnel.css?v=1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Muhammad Imam Arsyawalfa","jobTitle":"Software Engineer","email":"mailto:arsyawalfa@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Surabaya","addressCountry":"ID"},"sameAs":["https://github.com/Arsyawalfa98","https://id.linkedin.com/in/muhammad-imam-arsyawalfa-4062713a5","https://instagram.com/arsya_0"]}
 </script>
@@ -41,14 +43,17 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></symbol>
   <symbol id="i-jobstreet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path fill="var(--card,#fff)" d="M7 7.5h10v2H7zm0 3.5h10v2H7zm0 3.5h6.5v2H7z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></g></symbol>
 </svg>
 
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="nav-in wrap">
-    <a href="#home" class="brand" aria-label="Arsyawalfa — home">
-      <img src="assets/img/ui/logo.png?v=14" alt="" width="34" height="34">
-      <span>Arsyawalfa</span>
+    <a href="#home" class="brand" aria-label="Portfolio — home">
+      <span data-i18n="nav.brand">PORTFOLIO</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#about" data-i18n="nav.about">About</a>
@@ -61,7 +66,7 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
         <button type="button" class="seg-btn" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="seg-btn" data-lang="id" aria-pressed="false">ID</button>
       </div>
-      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-pressed="false" aria-label="Dark mode"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-pressed="false" aria-label="Dark mode"><span class="sun" aria-hidden="true"><svg class="bi"><use href="#i-sun"/></svg></span><span class="moon" aria-hidden="true"><svg class="bi"><use href="#i-moon"/></svg></span></button>
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -89,7 +94,7 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
       <div class="pc-id">
         <p class="pc-name">Muhammad Imam Arsyawalfa</p>
         <p class="pc-role">Software Engineer · Fullstack</p>
-        <p class="pc-loc"><span aria-hidden="true">⌖</span> Surabaya, Indonesia</p>
+        <p class="pc-loc"><svg class="bi" aria-hidden="true" style="width:15px;height:15px"><use href="#i-pin"/></svg> Surabaya, Indonesia</p>
       </div>
       <ul class="pc-links" id="pcLinks"></ul>
     </article>
@@ -101,11 +106,12 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
 
     <article class="card stack-card reveal" aria-labelledby="stackTitle">
       <h2 class="card-h card-h--teal" id="stackTitle" data-i18n="lbl.stack">Tech stack</h2>
+      <div class="stack-3d" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><g class="s3-ops"><path class="side" d="M30 68L80 88L130 68v4L80 92L30 72z"/><path d="M80 48L130 68L80 88L30 68z"/></g><g class="s3-db"><path class="side" d="M30 54L80 74L130 54v7L80 81L30 61z"/><path d="M80 34L130 54L80 74L30 54z"/></g><g class="s3-api"><path class="side" d="M30 40L80 60L130 40v7L80 67L30 47z"/><path d="M80 20L130 40L80 60L30 40z"/></g><g class="s3-ui"><path class="side" d="M30 26L80 46L130 26v7L80 53L30 33z"/><path d="M80 6L130 26L80 46L30 26z"/></g></svg><canvas></canvas></div>
       <ul class="chips" aria-label="Tech stack">
-        <li class="chip chip--hl">PHP</li><li class="chip chip--hl">Laravel</li><li class="chip chip--hl">Go</li>
-        <li class="chip">JavaScript</li><li class="chip">Next.js</li><li class="chip">React</li>
-        <li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">MySQL</li><li class="chip">PostgreSQL</li>
-        <li class="chip">Docker</li><li class="chip">Git</li>
+        <li class="chip chip--hl" data-layer="api">PHP</li><li class="chip chip--hl" data-layer="api">Laravel</li><li class="chip chip--hl" data-layer="api">Go</li>
+        <li class="chip" data-layer="ui">JavaScript</li><li class="chip" data-layer="ui">Next.js</li><li class="chip" data-layer="ui">React</li>
+        <li class="chip" data-layer="ui">HTML</li><li class="chip" data-layer="ui">CSS</li><li class="chip" data-layer="db">MySQL</li><li class="chip" data-layer="db">PostgreSQL</li>
+        <li class="chip" data-layer="ops">Docker</li><li class="chip" data-layer="ops">Git</li>
       </ul>
     </article>
 
@@ -114,10 +120,21 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
       <ul class="now" id="nowList"></ul>
     </article>
   </div>
+</section>
 
-  <!-- panggung: companion pixel berjalan di lantai ini -->
-  <div class="stage" id="stage" aria-hidden="true">
-    <div class="stage-floor"></div>
+<!-- ═════════ WORK TUNNEL (assets/js/tunnel.js) ═════════ -->
+<section class="sec work" id="work" aria-labelledby="workTitle">
+  <div class="wrap sec-head reveal">
+    <div>
+      <p class="eyebrow"><span data-i18n="work.eyebrow">Showreel</span></p>
+      <h2 class="sec-title" id="workTitle" data-i18n="work.title">Everything I've built</h2>
+    </div>
+    <p class="sec-sub" data-i18n="work.sub">Projects, copyrights and certificates in one tunnel. Drag or swipe to explore, click a panel for details.</p>
+  </div>
+  <div class="tunnel" id="tunnel"><ul class="tunnel-ring" id="tunnelRing"></ul></div>
+  <div class="wrap tunnel-ctl">
+    <button type="button" class="icon-btn" id="tunPrev"><span aria-hidden="true">‹</span><span class="sr-only" data-i18n="work.prev">Previous</span></button>
+    <button type="button" class="icon-btn" id="tunNext"><span aria-hidden="true">›</span><span class="sr-only" data-i18n="work.next">Next</span></button>
   </div>
 </section>
 
@@ -269,9 +286,8 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
 <footer class="foot">
   <div class="wrap foot-in">
     <p>© <span id="year">2026</span> Muhammad Imam Arsyawalfa</p>
-    <p data-i18n="foot.note">Built with HTML, CSS &amp; JavaScript — plus a little pixel helper.</p>
+    <p data-i18n="foot.note">Built with HTML, CSS &amp; JavaScript.</p>
   </div>
-  <div class="ground" aria-hidden="true"></div>
 </footer>
 
 <!-- DETAIL PROYEK -->
@@ -330,8 +346,10 @@ setTimeout(function(){if(!window.__appReady)d.classList.remove('js')},3000);})()
 </div>
 <button type="button" class="buddy-show" id="buddyShow" aria-label="Show character" hidden>🙂</button>
 
-<script src="assets/js/companion-frames.js?v=13" defer></script>
-<script src="assets/js/companion.js?v=13" defer></script>
-<script type="module" src="assets/js/main.js?v=13"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
+<script type="module" src="assets/js/hero3d.js?v=1"></script>
+<script src="assets/js/swarm.js?v=8" defer></script>
+<script type="module" src="assets/js/main.js?v=19"></script>
+<script type="module" src="assets/js/tunnel.js?v=2"></script>
 </body>
 </html>

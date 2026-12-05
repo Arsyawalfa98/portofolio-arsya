@@ -1,4 +1,14 @@
-# hasil olahan sementara generator sprite (bisa dibuat ulang: tools/sprite/extract.py)
-tools/sprite/frames/
-tools/sprite/.tmp/
 __pycache__/
+
+# graph graphify (bisa dibuat ulang: graphify update .)
+graphify-out/
+
+# catatan internal agen & rencana kerja (lokal saja, jangan dipublikasikan)
+AGENTS.md
+CLAUDE.md
+docs/
+
+# alat kerja, cadangan & aset yang tidak dipakai situs (lokal saja)
+tools/
+backup/
+assets/video/

@@ -1,5 +1,5 @@
 // Entry: render konten dari data + interaksi. ES module, tanpa library.
-import { t, tx, getLang, applyStatic } from './i18n.js?v=13';
+import { t, tx, getLang, applyStatic } from './i18n.js?v=18';
 import { profile } from './data/profile.js?v=13';
 import { projects } from './data/projects.js?v=13';
 import { experience } from './data/experience.js?v=13';
@@ -25,8 +25,8 @@ function renderLinks() {
   $('#pcLinks').innerHTML = profile.links.map((l) =>
     `<li><a href="${l.url}" target="_blank" rel="noopener" aria-label="${l.label}">${svg(l.key)}</a></li>`).join('');
   $('#contactList').innerHTML =
-    `<li><a href="mailto:${profile.email}"><span class="ci" aria-hidden="true">✉</span><span><b>Email</b>${profile.email}</span></a></li>` +
-    `<li><span class="cl-static"><span class="ci" aria-hidden="true">⌖</span><span><b>${esc(t('about.loc'))}</b>Surabaya, Indonesia</span></span></li>` +
+    `<li><a href="mailto:${profile.email}"><span class="ci">${svg('mail')}</span><span><b>Email</b>${profile.email}</span></a></li>` +
+    `<li><span class="cl-static"><span class="ci">${svg('pin')}</span><span><b>${esc(t('about.loc'))}</b>Surabaya, Indonesia</span></span></li>` +
     profile.links.map((l) =>
       `<li><a href="${l.url}" target="_blank" rel="noopener"><span class="ci">${svg(l.key)}</span><span><b>${l.label}</b>${esc(tx(l.handle))}</span></a></li>`).join('');
 }
@@ -326,17 +326,6 @@ function onScroll() {
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
-/* lantai piksel panggung hero (.stage-floor) & footer (.ground) sebagai pijakan companion di mode portofolio;
-   di antaranya companion terbang dengan jetpack (companion.js). */
-const floors = [$('.stage-floor'), $('.ground')].filter(Boolean);
-window.ARSYA_FLOOR = () => {
-  for (const f of floors) {
-    const r = f.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) return r.top + 14;   // telapak kaki di tengah ubin lantai
-  }
-  return null;
-};
-
 /* ================= efek ================= */
 const roles = ['Software Engineer', 'Fullstack Web Developer', 'Building reliable web apps'];
 let typeTimer = null;
@@ -363,10 +352,42 @@ function observe() {
   if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    io.unobserve(e.target);
+    const el = e.target;
+    // stagger: urutan di antara saudara .reveal; dilepas setelah muncul agar hover tak ikut tertunda
+    el.style.setProperty('--i', [...el.parentNode.children].filter((c) => c.classList.contains('reveal')).indexOf(el) % 6);
+    el.addEventListener('transitionend', () => el.style.setProperty('--i', 0), { once: true });
+    el.classList.add('in');
+    if (el.id === 'stats') countUp();
+    io.unobserve(el);
   }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   els.forEach((e) => io.observe(e));
+}
+
+/* angka stats menghitung naik (visual saja; nilai akhir sudah ada di DOM) */
+function countUp() {
+  if (reduced) return;
+  $$('#statsList .stat-v').forEach((b) => {
+    const m = b.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    const n = +m[1], t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - t0) / 900, 1);
+      b.textContent = Math.round(n * (1 - (1 - p) ** 3)) + m[2];
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/* sorotan kursor di kartu proyek */
+if (matchMedia('(hover:hover)').matches) {
+  $('#questGrid').addEventListener('pointermove', (e) => {
+    const q = e.target.closest('.quest');
+    if (!q) return;
+    const r = q.getBoundingClientRect();
+    q.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    q.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
 }
 
 /* ================= form → mailto ================= */

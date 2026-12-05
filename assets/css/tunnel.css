@@ -1,0 +1,21 @@
+/* Work tunnel (assets/js/tunnel.js) — lengkungan 3D semua karya */
+.tunnel{position:relative;height:var(--th,420px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tunnel.dragging{cursor:grabbing}
+.tunnel-ring{position:absolute;left:50%;top:50%;width:0;height:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d}
+.tun-item{position:absolute;left:0;top:0;width:var(--pw,180px);height:var(--ph,240px);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .35s ease}
+.tun-panel{display:flex;flex-direction:column;gap:.3rem;width:100%;height:100%;padding:.85rem;border:0;border-radius:14px;text-align:left;text-decoration:none;font:inherit;color:#fff;cursor:inherit;overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 92%,#000),color-mix(in srgb,var(--tc) 55%,#000));
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .4s var(--ease-out),filter .2s ease}
+.tun-panel:hover{filter:brightness(1.08)}
+.tun-panel:focus-visible{outline:3px solid var(--accent-fill);outline-offset:3px}
+.tun--haki .tun-panel{color:#1c1b19;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.95) 62%),var(--img) center top/cover,#fff}
+.tun-kind{font:600 .6rem/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.tun-no{margin-top:auto;font:800 clamp(1.6rem,3vw,2.6rem)/1 var(--font-display);letter-spacing:-.02em}
+.tun-title{font:700 clamp(.72rem,1.1vw,.95rem)/1.2 var(--font-display);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tun-meta,.tun-extra{font-size:clamp(.58rem,.8vw,.7rem);line-height:1.3;opacity:.8;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* menunggu dirakit kursor AI */
+.tun-wait{opacity:0}
+.tun-wait .tun-panel{transform:scale(.4)}
+.tunnel-ctl{display:flex;justify-content:center;gap:.5rem;margin-top:1rem}
+@media (prefers-reduced-motion:reduce){.tun-item,.tun-panel{transition:none}}

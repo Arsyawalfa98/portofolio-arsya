@@ -1,0 +1,16 @@
+/* Hero 3D "Fullstack Layers" (docs/REDESIGN-v5.md §3) — SVG statis di bawah, kanvas di atasnya */
+.stack-3d{position:relative;aspect-ratio:16/10;margin:-.2rem 0 .8rem}
+.stack-3d svg,.stack-3d canvas{position:absolute;inset:0;width:100%;height:100%}
+.stack-3d canvas{opacity:0;transition:opacity var(--dur-2) ease}
+.stack-3d.is-3d canvas{opacity:1}
+.stack-3d.is-3d svg{visibility:hidden;transition:visibility 0s var(--dur-2)}
+.s3-ops{fill:var(--scene-ops)}.s3-db{fill:var(--violet)}.s3-api{fill:var(--teal)}.s3-ui{fill:var(--accent-fill)}
+.stack-3d .side{filter:brightness(.78)}
+
+/* chip = legenda lempeng */
+.chip[data-layer]{gap:.4rem;transition:background-color var(--dur-1) ease,border-color var(--dur-1) ease}
+.chip[data-layer]::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lc)}
+.chip[data-layer="ui"]{--lc:var(--accent-fill)}.chip[data-layer="api"]{--lc:var(--teal)}
+.chip[data-layer="db"]{--lc:var(--violet)}.chip[data-layer="ops"]{--lc:var(--scene-ops)}
+.chip.is-layer{border-color:var(--lc)}
+@media (hover:none){.chip[data-layer]{cursor:pointer}}

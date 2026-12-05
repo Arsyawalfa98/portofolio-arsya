@@ -2,7 +2,7 @@
 export const dict = {
   en: {
     'ui.skip': 'Skip to content',
-    'nav.about': 'About', 'nav.projects': 'Projects', 'nav.exp': 'Experience', 'nav.contact': 'Contact',
+    'nav.brand': 'PORTFOLIO', 'work.eyebrow': 'Showreel', 'work.title': 'Everything I\'ve built', 'work.sub': 'Projects, copyrights and certificates in one tunnel. Drag or swipe to explore, click a panel for details.', 'work.prev': 'Previous', 'work.next': 'Next', 'work.project': 'Project', 'work.haki': 'Copyright', 'work.cert': 'Certificate', 'nav.about': 'About', 'nav.projects': 'Projects', 'nav.exp': 'Experience', 'nav.contact': 'Contact',
     'lbl.stats': 'Impact in numbers', 'lbl.stack': 'Tech stack', 'lbl.now': 'Currently', 'lbl.about': 'About me', 'lbl.skills': 'Skills',
     'lbl.com': 'What I can build', 'lbl.ach': 'Certifications', 'lbl.edu': 'Education', 'lbl.links': 'Find me online', 'lbl.msg': 'Send a message',
     'hero.status': 'Available for work',
@@ -32,7 +32,7 @@ export const dict = {
     'form.company': 'Company (optional)', 'form.type': 'Project type', 'form.date': 'Target date', 'form.desc': 'Description',
     'form.invalid': 'Please fill in the highlighted fields.',
     'form.ok': 'Your email app should open now. Thanks!',
-    'foot.note': 'Built with HTML, CSS & JavaScript — plus a little pixel helper.',
+    'foot.note': 'Built with HTML, CSS & JavaScript.',
     'q.all': 'All', 'q.client': 'Client', 'q.own': 'Own product', 'q.institution': 'Institution', 'q.learning': 'Learning',
     'q.be': 'Backend', 'q.fe': 'Frontend', 'q.fs': 'Fullstack', 'q.devops': 'DevOps',
     'q.open': 'View details', 'q.details': 'Project details', 'q.building': 'Currently building', 'q.internal': 'Internal system — screenshots not public. Flow:',
@@ -45,7 +45,7 @@ export const dict = {
   },
   id: {
     'ui.skip': 'Lompat ke konten',
-    'nav.about': 'Tentang', 'nav.projects': 'Proyek', 'nav.exp': 'Pengalaman', 'nav.contact': 'Kontak',
+    'nav.brand': 'PORTOFOLIO', 'work.eyebrow': 'Showreel', 'work.title': 'Semua karya saya', 'work.sub': 'Proyek, HAKI, dan sertifikat dalam satu terowongan. Geser atau swipe untuk menjelajah, klik panel untuk detail.', 'work.prev': 'Sebelumnya', 'work.next': 'Berikutnya', 'work.project': 'Proyek', 'work.haki': 'HAKI', 'work.cert': 'Sertifikat', 'nav.about': 'Tentang', 'nav.projects': 'Proyek', 'nav.exp': 'Pengalaman', 'nav.contact': 'Kontak',
     'lbl.stats': 'Dampak dalam angka', 'lbl.stack': 'Tech stack', 'lbl.now': 'Saat ini', 'lbl.about': 'Tentang saya', 'lbl.skills': 'Keahlian',
     'lbl.com': 'Yang bisa saya bangun', 'lbl.ach': 'Sertifikasi', 'lbl.edu': 'Pendidikan', 'lbl.links': 'Temukan saya', 'lbl.msg': 'Kirim pesan',
     'hero.status': 'Terbuka untuk kerja',
@@ -75,7 +75,7 @@ export const dict = {
     'form.company': 'Perusahaan (opsional)', 'form.type': 'Jenis proyek', 'form.date': 'Target selesai', 'form.desc': 'Deskripsi',
     'form.invalid': 'Mohon lengkapi kolom yang ditandai.',
     'form.ok': 'Aplikasi email Anda akan terbuka. Terima kasih!',
-    'foot.note': 'Dibuat dengan HTML, CSS & JavaScript — ditemani asisten pixel kecil.',
+    'foot.note': 'Dibuat dengan HTML, CSS & JavaScript.',
     'q.all': 'Semua', 'q.client': 'Klien', 'q.own': 'Produk sendiri', 'q.institution': 'Institusi', 'q.learning': 'Belajar',
     'q.be': 'Backend', 'q.fe': 'Frontend', 'q.fs': 'Fullstack', 'q.devops': 'DevOps',
     'q.open': 'Lihat detail', 'q.details': 'Detail proyek', 'q.building': 'Sedang dibangun', 'q.internal': 'Sistem internal — tangkapan layar tidak publik. Alur:',
